@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'sirev-app-shell-v1';
+const SHELL_CACHE = 'sirev-app-shell-v2';
 const STATIC_ASSETS = ['/', '/index.html'];
 
 self.addEventListener('install', (event) => {
@@ -30,6 +30,15 @@ self.addEventListener('fetch', (event) => {
   // Only cache same-origin static assets & navigation app shell
   if (url.origin !== self.location.origin) return;
 
+  // Never cache Vite dev modules or unhashed source files
+  if (
+    url.pathname.startsWith('/src/') ||
+    url.pathname.startsWith('/@') ||
+    url.pathname.startsWith('/node_modules/')
+  ) {
+    return;
+  }
+
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request).catch(() => caches.match('/index.html'))
@@ -39,10 +48,7 @@ self.addEventListener('fetch', (event) => {
 
   if (
     url.pathname.startsWith('/assets/') ||
-    url.pathname.startsWith('/demo-docs/') ||
-    url.pathname.endsWith('.js') ||
-    url.pathname.endsWith('.css') ||
-    url.pathname.endsWith('.svg')
+    url.pathname.startsWith('/demo-docs/')
   ) {
     event.respondWith(
       caches.match(request).then(

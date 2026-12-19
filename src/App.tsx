@@ -9,23 +9,14 @@ import { SkeletonBlock } from './shared/ui/Primitives';
 const CitizenDashboardPage = lazy(() =>
   import('./domains/citizen/pages/CitizenDashboardPage').then((m) => ({ default: m.CitizenDashboardPage }))
 );
-const CitizenProfilePage = lazy(() =>
-  import('./domains/citizen/pages/CitizenProfilePage').then((m) => ({ default: m.CitizenProfilePage }))
-);
 const CitizenAppointmentsPage = lazy(() =>
   import('./domains/citizen/pages/CitizenAppointmentsPage').then((m) => ({ default: m.CitizenAppointmentsPage }))
 );
-const CitizenPrescriptionsPage = lazy(() =>
-  import('./domains/citizen/pages/CitizenPrescriptionsPage').then((m) => ({ default: m.CitizenPrescriptionsPage }))
+const CitizenDocumentsPage = lazy(() =>
+  import('./domains/citizen/pages/CitizenDocumentsPage').then((m) => ({ default: m.CitizenDocumentsPage }))
 );
-const CitizenLabPage = lazy(() =>
-  import('./domains/citizen/pages/CitizenLabPage').then((m) => ({ default: m.CitizenLabPage }))
-);
-const CitizenVaccinationPage = lazy(() =>
-  import('./domains/citizen/pages/CitizenVaccinationPage').then((m) => ({ default: m.CitizenVaccinationPage }))
-);
-const CitizenCertificatesPage = lazy(() =>
-  import('./domains/citizen/pages/CitizenCertificatesPage').then((m) => ({ default: m.CitizenCertificatesPage }))
+const CitizenHealthPage = lazy(() =>
+  import('./domains/citizen/pages/CitizenHealthPage').then((m) => ({ default: m.CitizenHealthPage }))
 );
 const CitizenNotificationsPage = lazy(() =>
   import('./domains/citizen/pages/CitizenNotificationsPage').then((m) => ({ default: m.CitizenNotificationsPage }))
@@ -78,16 +69,20 @@ export function App() {
         <AppShell>
           <Suspense fallback={<PageFallback />}>
             <Routes>
-              {/* Citizen Domain */}
+              {/* Citizen Domain (4 Unified Modules + Header Notifications & Profile Settings) */}
               <Route path="/" element={<CitizenDashboardPage />} />
-              <Route path="/dados" element={<CitizenProfilePage />} />
               <Route path="/consultas" element={<CitizenAppointmentsPage />} />
-              <Route path="/receitas" element={<CitizenPrescriptionsPage />} />
-              <Route path="/exames" element={<CitizenLabPage />} />
-              <Route path="/vacinacao" element={<CitizenVaccinationPage />} />
-              <Route path="/atestados" element={<CitizenCertificatesPage />} />
+              <Route path="/documentos" element={<CitizenDocumentsPage />} />
+              <Route path="/saude" element={<CitizenHealthPage />} />
               <Route path="/notificacoes" element={<CitizenNotificationsPage />} />
               <Route path="/definicoes" element={<CitizenSettingsPage />} />
+
+              {/* Legacy Citizen Route Redirects */}
+              <Route path="/dados" element={<Navigate to="/saude" replace />} />
+              <Route path="/vacinacao" element={<Navigate to="/saude" replace />} />
+              <Route path="/receitas" element={<Navigate to="/documentos?tipo=receitas" replace />} />
+              <Route path="/exames" element={<Navigate to="/documentos?tipo=exames" replace />} />
+              <Route path="/atestados" element={<Navigate to="/documentos?tipo=atestados" replace />} />
 
               {/* Administrative Domain */}
               <Route path="/admin/painel" element={<AdminDashboardPage />} />

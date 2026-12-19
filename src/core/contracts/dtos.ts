@@ -21,6 +21,7 @@ export const CitizenSummaryDTOSchema = z.object({
   email: z.string().email(),
   referenceFacility: z.string(),
   bloodType: z.string().optional(),
+  allergies: z.array(z.string()).optional(),
   avatarUrl: z.string().optional(),
   lastSyncAt: z.string(),
 });

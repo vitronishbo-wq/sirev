@@ -35,14 +35,12 @@ export const CommandPalette: React.FC = () => {
   const commands: CommandItem[] = [
     ...(domain === 'CITIZEN'
       ? [
-          { label: 'Início do Cidadão', category: 'Cidadão', path: '/' },
-          { label: 'Meus Dados Pessoais', category: 'Cidadão', path: '/dados' },
-          { label: 'Consultas Médicas', category: 'Cidadão', path: '/consultas' },
-          { label: 'Receitas Digitais', category: 'Cidadão', path: '/receitas' },
-          { label: 'Resultados de Exames', category: 'Cidadão', path: '/exames' },
-          { label: 'Boletim de Vacinação', category: 'Cidadão', path: '/vacinacao' },
-          { label: 'Atestados Médicos', category: 'Cidadão', path: '/atestados' },
-          { label: 'Definições & Cache Clínica', category: 'Cidadão', path: '/definicoes' },
+          { label: 'Início', category: 'Cidadão', path: '/' },
+          { label: 'Consultas & Histórico', category: 'Cidadão', path: '/consultas' },
+          { label: 'Documentos (Receitas, Exames, Atestados)', category: 'Cidadão', path: '/documentos' },
+          { label: 'Saúde & Vacinas', category: 'Cidadão', path: '/saude' },
+          { label: 'Notificações', category: 'Cidadão', path: '/notificacoes' },
+          { label: 'Definições & Privacidade', category: 'Cidadão', path: '/definicoes' },
         ]
       : []),
     ...(domain === 'ADMINISTRATIVE'

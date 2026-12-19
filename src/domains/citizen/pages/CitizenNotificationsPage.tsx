@@ -1,8 +1,7 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Bell } from 'lucide-react';
 import { citizenRepository } from '../../../core/api/repositories';
-import { Card, PageHeader, SkeletonBlock } from '../../../shared/ui/Primitives';
+import { Card, PageHeader, StatusBadge, SkeletonBlock } from '../../../shared/ui/Primitives';
 
 export const CitizenNotificationsPage: React.FC = () => {
   const { data: notifications, isLoading } = useQuery({
@@ -11,32 +10,56 @@ export const CitizenNotificationsPage: React.FC = () => {
   });
 
   return (
-    <div className="space-y-6 animate-in fade-in">
+    <div className="space-y-5 pb-4 animate-in fade-in">
       <PageHeader
-        title="Notificações e Alertas"
-        subtitle="Histórico de avisos, renovações de receitas e agendamentos"
+        title="Notificações"
+        subtitle="Avisos de receitas, exames e consultas"
+        actions={
+          <StatusBadge variant="info" dot={false}>
+            Dados Demo
+          </StatusBadge>
+        }
       />
 
-      <div className="space-y-3 max-w-2xl">
+      <Card className="overflow-hidden">
         {isLoading ? (
-          <SkeletonBlock className="h-24 w-full" />
+          <div className="p-4 space-y-2.5">
+            <SkeletonBlock className="h-12 w-full" />
+            <SkeletonBlock className="h-12 w-full" />
+          </div>
+        ) : !notifications || notifications.length === 0 ? (
+          <div className="p-6 text-center text-xs font-medium text-slate-500 dark:text-slate-400">
+            Sem notificações neste momento.
+          </div>
         ) : (
-          (notifications ?? []).map((n) => (
-            <Card key={n.id} className="p-4 flex items-center justify-between">
-              <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-500 shrink-0">
-                  <Bell className="w-5 h-5" />
+          <ul className="divide-y divide-slate-200/70 dark:divide-white/[0.06]">
+            {notifications.map((n) => (
+              <li
+                key={n.id}
+                className="p-4 sm:px-5 flex items-center justify-between gap-4"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                      n.category === 'SUCCESS'
+                        ? 'bg-emerald-500'
+                        : n.category === 'WARNING'
+                        ? 'bg-amber-500'
+                        : 'bg-blue-500'
+                    }`}
+                  />
+                  <span className="text-xs font-medium text-slate-900 dark:text-slate-100 truncate">
+                    {n.title}
+                  </span>
                 </div>
-                <div>
-                  <div className="text-sm font-bold text-slate-900 dark:text-white">{n.title}</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Recebido em {n.timestamp}</div>
-                </div>
-              </div>
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0" />
-            </Card>
-          ))
+                <span className="text-[11px] tabular-nums text-slate-500 shrink-0">
+                  {n.timestamp}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
-      </div>
+      </Card>
     </div>
   );
 };
