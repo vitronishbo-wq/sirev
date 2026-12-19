@@ -1,11 +1,7 @@
-<div align="center">
+# SIREV — Sistema Integrado de Registo Clínico e Eventos Vitais
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+## Missão
+O SIREV (Sistema Integrado de Registo Clínico e Eventos Vitais) tem como missão central modernizar, integrar e assegurar a interoperabilidade e a segurança da informação em saúde e eventos vitais na República de Angola, servindo como plataforma de referência tecnológica e institucional para homologação e excelência operacional.
 
-  <h1>Built with AI Studio</h2>
-
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Descrição Institucional
+Desenvolvido para unificar a gestão clínica longitudinal, o registo de utentes, unidades sanitárias, eventos vitais e interoperabilidade baseada em padrões internacionais (como HL7 FHIR R4), o SIREV representa o ecossistema digital de ponta para a saúde pública e privada em Angola.

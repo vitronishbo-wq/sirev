@@ -1,0 +1,7 @@
+{
+  "name": "SIREV — Sistema Integrado de Registo Clínico e Eventos Vitais",
+  "description": "Sistema Integrado de Registo Clínico e Eventos Vitais da República de Angola",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

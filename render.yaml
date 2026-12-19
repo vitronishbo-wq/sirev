@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: sirev-api
+    runtime: python
+    region: frankfurt
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SIREV_DEMO_MODE
+        value: "false"
+      - key: DEMO_ISOLATED_DB
+        value: "false"
+      - key: DEMO_AUTH_TOKEN
+        sync: false
+      - key: SYNC_AUTH_TOKEN
+        sync: false
+      - key: CITIZEN_JWT_SECRET
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://pulse-15207.web.app,http://localhost:5173
