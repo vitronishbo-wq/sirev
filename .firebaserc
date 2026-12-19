@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "pulse-15207"
+  },
+  "targets": {
+    "pulse-15207": {
+      "hosting": {
+        "sirev": [
+          "sirev"
+        ]
+      }
+    }
+  }
+}
