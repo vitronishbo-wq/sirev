@@ -14,6 +14,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy import desc, func, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
@@ -311,19 +312,25 @@ async def get_demo_timeline(
     _require_demo_enabled()
     offset = (page - 1) * page_size
 
-    total_stmt = select(func.count()).select_from(ClinicalEncounter).where(
-        ClinicalEncounter.citizen_id == DEMO_CITIZEN_ID
-    )
-    total = (await db.execute(total_stmt)).scalar_one()
+    try:
+        total_stmt = select(func.count()).select_from(ClinicalEncounter).where(
+            ClinicalEncounter.citizen_id == DEMO_CITIZEN_ID
+        )
+        total = (await db.execute(total_stmt)).scalar_one()
 
-    rows_stmt = (
-        select(ClinicalEncounter)
-        .where(ClinicalEncounter.citizen_id == DEMO_CITIZEN_ID)
-        .order_by(desc(ClinicalEncounter.occurred_at))
-        .offset(offset)
-        .limit(page_size)
-    )
-    encounters = (await db.execute(rows_stmt)).scalars().all()
+        rows_stmt = (
+            select(ClinicalEncounter)
+            .where(ClinicalEncounter.citizen_id == DEMO_CITIZEN_ID)
+            .order_by(desc(ClinicalEncounter.occurred_at))
+            .offset(offset)
+            .limit(page_size)
+        )
+        encounters = (await db.execute(rows_stmt)).scalars().all()
+    except SQLAlchemyError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Demo schema not initialized or database unavailable",
+        ) from exc
 
     items = [
         TimelineEncounterDTO(

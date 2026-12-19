@@ -31,7 +31,7 @@ app = FastAPI(
 )
 
 is_demo_mode = os.getenv("SIREV_DEMO_MODE", "false").lower() == "true"
-default_origins = "https://pulse-15207.web.app,http://localhost:5173"
+default_origins = "https://sirev.web.app,https://pulse-15207.web.app,http://localhost:5173"
 allowed_origins = [
     origin.strip()
     for origin in os.getenv("CORS_ORIGINS", default_origins).split(",")
